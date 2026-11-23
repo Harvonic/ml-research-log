@@ -1,0 +1,10 @@
+{
+  "pages": 2,
+  "latex_compilation": "passed",
+  "visual_inspection": "passed",
+  "overfull_boxes": 0,
+  "unresolved_references": 0,
+  "input_and_reference_hashes": "verified",
+  "pdf_sha256": "47e4ab1cc62cfa2aa1da2316cc8cab7a6e1f1e8caeb5084e3d96d130caa1915f",
+  "tex_sha256": "16afd5b9563148f653ecb52a7497f9f86293fde636b3b10addbb8476f7f42183"
+}

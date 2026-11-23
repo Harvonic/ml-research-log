@@ -1,0 +1,125 @@
+% From the repository root:
+% python src/BuildReport.py
+% tectonic -o . src/report.tex
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[margin=0.65in,top=0.65in,bottom=0.65in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,graphicx,booktabs,caption,titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\columnsep}{0.24in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\captionsetup{font=footnotesize,skip=4pt}
+\titleformat{\section}{\bfseries\normalsize}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\bfseries\small}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\hypersetup{pdftitle={Mahalanobis Attention Output Correction: A Five-Seed Study on TinyStories},pdfauthor={Harvin Chhabra}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\X}{\mathcal{X}}
+\begin{document}
+\twocolumn[{\begin{@twocolumnfalse}
+\begin{center}
+{\Large\bfseries Mahalanobis Attention Output Correction:\\A Five-Seed Study on TinyStories\par}
+\vspace{7pt}
+Harvin Chhabra\\[3pt]
+{\small November 2026}
+\end{center}
+\vspace{2pt}
+\begin{quote}\small
+\textbf{Abstract.} Motivated by Exclusive Self Attention (XSA), we test whether similarity between value vectors can guide a useful attention-output correction. A causal, diagonal Mahalanobis kernel is evaluated alone, before softmax, and in both orders with XSA in a 3.35M-parameter Transformer. Across five seeds at 5,000 steps, output correction alone lowers mean validation loss from 2.40031 to 2.39458; pre-softmax correction is effectively tied with baseline. The two XSA combinations reach 2.34699 and 2.34756, compared with 2.35044 for reused XSA-only runs from the preceding experiment. The incremental gains over XSA are small, while logged training time rises by roughly 74--77\%. These results show a modest benefit worth distinguishing from the larger contribution of XSA, without establishing a broadly superior attention mechanism.
+\end{quote}
+\vspace{7pt}
+\end{@twocolumnfalse}}]
+
+\section{Introduction}
+XSA removes the component of an attention output aligned with its own token's value vector. This prompted the question in \texttt{MOTIVATION.md}: could another geometric operation emphasize useful context or reduce redundancy? Mahalanobis distance offers a way to compare representations after accounting for their scale.
+
+We use value-vector similarity to construct a fixed output correction and test whether its placement relative to XSA matters. The motivation includes covariance and correction strength, but this sweep tests diagonal variance normalization at one positive strength, $\alpha=0.1$. Full covariance was excluded for runtime reasons; neither negative strengths nor a strength sweep was run.
+
+\section{Related Work}
+Zhai's XSA~\cite{xsa} supplies the orthogonal projection used here. Our preceding fixed-strength study~\cite{prior} provides the five standard-XSA reference runs ($\lambda=1$). TinyStories~\cite{tiny} supplies a tractable small-model setting. This report evaluates a specific value-similarity correction rather than reproducing the original XSA paper's large-model results.
+
+\section{Experimental Setup}
+\subsection{Causal distance and correction}
+For a head with value dimension $d_h=48$, let $a_{ij}$ be causal attention weights and $y_i=\sum_{j\le i}a_{ij}v_j$. Define prefix statistics, elementwise over dimensions,
+\begin{align*}
+ \mu_i &= \frac{1}{i}\sum_{k\le i}v_k, &
+ \sigma_i^2 &= \max\!\left(\frac{1}{i}\sum_{k\le i}v_k^2-\mu_i^2,0\right),\\
+ D_{ij}^2 &= \sum_{r=1}^{d_h}\frac{(v_{ir}-v_{jr})^2}{\sigma_{ir}^2+0.5}, &
+ s_{ij} &= \exp\!\left(-\frac{D_{ij}^2}{2d_h}\right).
+\end{align*}
+The query-prefix variance keeps the metric causal; it need not be symmetric in $i,j$. Distance matmuls run in float32 under mixed precision. The correction is
+\begin{equation*}
+ \M(y)_i=y_i-\alpha\sum_{j\le i}a_{ij}s_{ij}(v_i-v_j).
+\end{equation*}
+Thus nearby values receive greater weight in the correction. Similarities are not renormalized, and this operation does not explicitly detect anomalies. The pre-softmax control instead subtracts $\alpha D_{ij}^2/(2d_h)$ from the attention logits.
+
+With normalized $\widehat v_i$, XSA is $\X(y)_i=y_i-\langle y_i,\widehat v_i\rangle\widehat v_i$. The two combinations apply $\M(\X(y))$ and $\X(\M(y))$. Both use the original $v$ and $a$ for the Mahalanobis correction. Operations precede head concatenation and output projection.
+
+\subsection{Model, training and evaluation}
+All models have 3,352,704 parameters: four pre-norm layers, width 192, four heads, RoPE, a 768-wide GELU feedforward network, and separate input/output embeddings. The 4,096-token byte-level BPE tokenizer encodes the first 100,000 TinyStories training stories and 2,000 validation stories, separated by EOS: 22,500,920 and 398,972 tokens. Windows may cross story boundaries.
+
+Each run uses 5,000 steps, batch 32, context 256, AdamW at constant learning rate $3\times10^{-4}$, weight decay 0.01, clipping at 1, and CUDA FP16 on an RTX 5050 Laptop GPU. This is 40.96M sampled training-token positions per run. Seeds 5, 12, 23, 42 and 71 match initialization and sampled windows across variants.
+
+Validation is sampled every 250 steps using 20 fixed batches per seed (163,840 token positions), independently of training sampling. We report final-step token cross-entropy and teacher-forced next-token accuracy, not generated-story quality.
+
+\subsection{Reusing the previous XSA runs}
+No XSA-only retraining was performed. We reuse five $\lambda=1$ runs and check five prior baseline runs from experiment 002~\cite{prior}. Model and training settings, token counts, seeds and tokenizer SHA-256 match. Prior attention used PyTorch's fused scaled-dot-product operation; current attention uses explicit score matrices and softmax. Prior/current mean baseline losses differ by only 0.000023. This supports the comparison but does not eliminate the implementation difference.
+
+\clearpage
+\section{Results}
+\subsection{Final validation performance}
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\input{report_assets/results_table.tex}
+\captionof{table}{Final results over five seeds. M denotes output Mahalanobis correction; Pre-M denotes its logit control. XSA is the reused reference. Times exclude evaluation and output work.}
+\end{center}
+
+Both combinations beat baseline in loss and accuracy in all five matched seeds. XSA $\to$ M reduces mean loss by 0.05332 and raises accuracy by 0.903 percentage points. However, prior XSA already accounts for 0.04986 of that loss reduction: most of the gain over ordinary attention comes from XSA.
+
+M alone wins on loss in four seeds, but its mean difference is only $-0.00573$, with a descriptive paired 95\% $t$-interval of $[-0.01624,0.00477]$. Pre-M differs from baseline by $+0.00045$ and wins in only two seeds. Neither is a strong standalone improvement at these settings.
+
+\subsection{Increment beyond XSA and operation order}
+Relative to prior XSA, XSA $\to$ M lowers mean loss by 0.00346 and improves accuracy by 0.072 percentage points. Loss improves in all five seeds (Figure~\ref{fig:paired}); its paired interval is $[-0.00719,0.00027]$. M $\to$ XSA lowers loss by 0.00288, wins in four seeds, and has interval $[-0.00550,-0.00026]$.
+
+These are small incremental effects. Intervals are exploratory, unadjusted for multiple comparisons, and based on five seed-level differences. One interval excluding zero does not make that order the winner: the direct order comparison is $-0.00057$ for XSA $\to$ M, with interval $[-0.00569,0.00455]$. The experiment does not resolve an order advantage.
+
+\begin{center}
+\includegraphics[width=\columnwidth]{report_assets/paired_loss.pdf}
+\captionof{figure}{Final loss differences against the previous XSA run with the same seed. Below zero is better. Lines connect the two operation orders, not training trajectories.}
+\label{fig:paired}
+\end{center}
+
+\subsection{Training horizon and cost}
+All 25 current runs achieve their best recorded validation loss at step 5,000. Mean losses fall by approximately 0.081--0.084 over the last 1,000 steps, so the study compares a fixed training horizon rather than converged performance (Figure~\ref{fig:curves}).
+
+\begin{center}
+\includegraphics[width=\columnwidth]{report_assets/learning_curves.pdf}
+\captionof{figure}{Mean validation curves over five seeds, zoomed to the final half of training. Both combinations track prior XSA closely; baseline and Pre-M nearly coincide.}
+\label{fig:curves}
+\end{center}
+
+XSA $\to$ M takes 338.4 training seconds per seed versus 191.1 for prior XSA (+77\%); the reverse order takes 332.4 seconds (+74\%). These are training-loop timings, not isolated kernel benchmarks. The current sweep records 2.11 hours including evaluation and outputs, excluding data preparation and model setup. Parameters are matched; compute and memory are not.
+
+\section{Limitations and Future Work}
+Five seeds, one small model, one corpus and fixed sampled validation windows limit the scope. No independent test-set or generation evaluation was performed. The reused XSA comparison matches recorded settings but differs in attention implementation. Run order and laptop conditions also affect timings.
+
+Only diagonal normalization and $\alpha=0.1$ were evaluated. Full correlations, the proposed redundancy-removal mechanism, correction-strength tuning and convergence remain untested. A small strength sweep or longer matched-budget comparison could establish whether the incremental benefit persists.
+
+\section{Conclusion}
+Output correction alone gives a small, uncertain gain; pre-softmax correction is effectively tied with baseline. Both XSA combinations achieve modest incremental improvements over reused XSA, without resolving an order advantage. At this scale and horizon, XSA alone retains the stronger speed--quality tradeoff; Mahalanobis correction offers a small positive signal at appreciable training cost.
+
+\begingroup\footnotesize
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{xsa} Shuangfei Zhai. \emph{Exclusive Self Attention}. 2026. \href{https://arxiv.org/abs/2603.09078}{arXiv:2603.09078}.
+\bibitem{prior} Harvin Chhabra. \emph{Soft Exclusive Self-Attention: A Fixed-Strength Sweep on TinyStories}. 2026. \href{https://github.com/Harvonic/ml-research-log/tree/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention}{Report, source and per-seed metrics}, commit \texttt{01dbfc821945}.
+\bibitem{tiny} Ronen Eldan and Yuanzhi Li. \emph{TinyStories: How Small Can Language Models Be and Still Speak Coherent English?} 2023. \href{https://arxiv.org/abs/2305.07759}{arXiv:2305.07759}.
+\end{thebibliography}
+{\raggedright\noindent\textbf{Reproducibility.} No new training or evaluation. \texttt{src/BuildReport.py} regenerates assets from 25 current and 10 archived runs. Provenance: \texttt{results/report\_reference/manifest.json}. Statistics and input hashes: \texttt{results/analysis/report\_statistics.json}.\par}
+\endgroup
+\end{document}

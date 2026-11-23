@@ -1,0 +1,62 @@
+{
+  "commit": "01dbfc82194560487cfbcbdc636b280905a62294",
+  "base_url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/",
+  "files": {
+    "report.pdf": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/report.pdf",
+      "sha256": "3b1954796c607e42c09b68119d8adc95e9ca13c64a313f1fec3f62674ebc833c"
+    },
+    "src/Model.py": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/src/Model.py",
+      "sha256": "b9c391a24ee6c0fd4834e7b52028207f47836e4071dd019b47ee1ca81319ae37"
+    },
+    "src/Train.py": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/src/Train.py",
+      "sha256": "1a1cd375a5973d459736a58a1c3b32a740b0f8918395631e39a4cf30dfc00706"
+    },
+    "tokenizer.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/src/vocab.json",
+      "sha256": "2035b3c3fc7a08f0f46be3428d7f35278f83403fde82d5aa1beb40d854a049c1"
+    },
+    "xsa-lam=0/seed_5/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D0/resultsJson/seed_5/metrics.json",
+      "sha256": "bbc0f92434d0aca5db85e096d388bd2a2ba7f4c2282d06fe8859b4e6ee63ae6b"
+    },
+    "xsa-lam=0/seed_12/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D0/resultsJson/seed_12/metrics.json",
+      "sha256": "8b94c3b42e5d6371dbf050711adf26e61dd0e175224d7d6ce04429c5769f30ba"
+    },
+    "xsa-lam=0/seed_23/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D0/resultsJson/seed_23/metrics.json",
+      "sha256": "ee04e6e0fa03764f813f42d4abcafc8cbcca4600e8ccc3cbee9bc752bc0e2c8d"
+    },
+    "xsa-lam=0/seed_42/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D0/resultsJson/seed_42/metrics.json",
+      "sha256": "2602f94873a91eac222dfc883ef8c678415ebfc7fd610c12da8dfe405f682b12"
+    },
+    "xsa-lam=0/seed_71/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D0/resultsJson/seed_71/metrics.json",
+      "sha256": "6ba1ca9118c304e9a6a8c6f4915bb3f998b90e58b275c5c69805c6bef0e1e534"
+    },
+    "xsa-lam=1/seed_5/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D1/resultsJson/seed_5/metrics.json",
+      "sha256": "66db8ba79203ca406d527e5b95b73e2cd0bddb0d406c0627f1917495fa651768"
+    },
+    "xsa-lam=1/seed_12/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D1/resultsJson/seed_12/metrics.json",
+      "sha256": "52340bbd5deb25d2a1417b5c31cf5461463588ee1465d3e2a4bf52a258ce8e73"
+    },
+    "xsa-lam=1/seed_23/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D1/resultsJson/seed_23/metrics.json",
+      "sha256": "b9472b480f827a3c2c80868e9bc37f91862b09f389cec6160dc62fe104ba2108"
+    },
+    "xsa-lam=1/seed_42/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D1/resultsJson/seed_42/metrics.json",
+      "sha256": "d3e771d9140e44d045234295d6ffd8a749a91229b5970c2d8eafed54b996a3d7"
+    },
+    "xsa-lam=1/seed_71/metrics.json": {
+      "url": "https://raw.githubusercontent.com/Harvonic/ml-research-log/01dbfc82194560487cfbcbdc636b280905a62294/experiments/002-Soft-Exclusive-Self-Attention/results/xsa-lam%3D1/resultsJson/seed_71/metrics.json",
+      "sha256": "9904f4f40dc2a9598b17a064f7171974f4e91ca71c013783f6fb75d03b6beca2"
+    }
+  }
+}

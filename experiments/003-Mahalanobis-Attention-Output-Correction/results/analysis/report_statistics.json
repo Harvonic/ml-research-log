@@ -1,0 +1,300 @@
+{
+  "seeds": [
+    5,
+    12,
+    23,
+    42,
+    71
+  ],
+  "summaries": {
+    "baseline": {
+      "final_val_loss": {
+        "mean": 2.4003074,
+        "sd": 0.024763649514964483
+      },
+      "final_val_accuracy": {
+        "mean": 0.47155640000000004,
+        "sd": 0.0037611132394545135
+      },
+      "final_val_perplexity": {
+        "mean": 11.02928,
+        "sd": 0.2741709539685046
+      },
+      "training_seconds": {
+        "mean": 184.1672,
+        "sd": 3.537362534431541
+      },
+      "training_tokens_per_second": {
+        "mean": 222471.972,
+        "sd": 4263.479116727326
+      }
+    },
+    "mahalanobis": {
+      "final_val_loss": {
+        "mean": 2.3945754,
+        "sd": 0.024494817631490903
+      },
+      "final_val_accuracy": {
+        "mean": 0.4723548,
+        "sd": 0.004039636951509391
+      },
+      "final_val_perplexity": {
+        "mean": 10.96616,
+        "sd": 0.2698957817380629
+      },
+      "training_seconds": {
+        "mean": 315.0318,
+        "sd": 1.5159225573887205
+      },
+      "training_tokens_per_second": {
+        "mean": 130021.034,
+        "sd": 625.1556492826396
+      }
+    },
+    "pre-softmax-mahalanobis": {
+      "final_val_loss": {
+        "mean": 2.4007562,
+        "sd": 0.024461327042905875
+      },
+      "final_val_accuracy": {
+        "mean": 0.4713904,
+        "sd": 0.0033831765842178515
+      },
+      "final_val_perplexity": {
+        "mean": 11.03418,
+        "sd": 0.2708275687591648
+      },
+      "training_seconds": {
+        "mean": 304.3276,
+        "sd": 6.415824678090886
+      },
+      "training_tokens_per_second": {
+        "mean": 134639.794,
+        "sd": 2846.0055576333702
+      }
+    },
+    "xsa": {
+      "final_val_loss": {
+        "mean": 2.350443,
+        "sd": 0.024614558466484842
+      },
+      "final_val_accuracy": {
+        "mean": 0.4798596,
+        "sd": 0.004063596473568707
+      },
+      "final_val_perplexity": {
+        "mean": 10.49276,
+        "sd": 0.2603742364367106
+      },
+      "training_seconds": {
+        "mean": 191.148,
+        "sd": 1.620602665677186
+      },
+      "training_tokens_per_second": {
+        "mean": 214296.564,
+        "sd": 1816.5605043956
+      }
+    },
+    "xsa-mahalanobis": {
+      "final_val_loss": {
+        "mean": 2.3469872,
+        "sd": 0.023176427187985616
+      },
+      "final_val_accuracy": {
+        "mean": 0.4805824,
+        "sd": 0.0040372708975247055
+      },
+      "final_val_perplexity": {
+        "mean": 10.45628,
+        "sd": 0.24431575266445685
+      },
+      "training_seconds": {
+        "mean": 338.4244,
+        "sd": 5.361517723555524
+      },
+      "training_tokens_per_second": {
+        "mean": 121055.92,
+        "sd": 1927.1714387542174
+      }
+    },
+    "mahalanobis-xsa": {
+      "final_val_loss": {
+        "mean": 2.34756,
+        "sd": 0.026178532693793295
+      },
+      "final_val_accuracy": {
+        "mean": 0.4805114,
+        "sd": 0.004464952776905931
+      },
+      "final_val_perplexity": {
+        "mean": 10.4629,
+        "sd": 0.27593408633222516
+      },
+      "training_seconds": {
+        "mean": 332.4228,
+        "sd": 0.5904521149085552
+      },
+      "training_tokens_per_second": {
+        "mean": 123216.924,
+        "sd": 218.9682571287464
+      }
+    }
+  },
+  "paired": {
+    "mahalanobis_vs_baseline": {
+      "mean": -0.005731999999999982,
+      "low": -0.016238852242369047,
+      "high": 0.004774852242369081,
+      "wins": 4,
+      "deltas": [
+        -0.008834999999999926,
+        -0.0030009999999998094,
+        -0.005593000000000181,
+        0.005987999999999882,
+        -0.017218999999999873
+      ]
+    },
+    "pre-softmax-mahalanobis_vs_baseline": {
+      "mean": 0.0004487999999998493,
+      "low": -0.0005142296661987261,
+      "high": 0.0014118296661984248,
+      "wins": 2,
+      "deltas": [
+        0.0011999999999998678,
+        -0.0003500000000000725,
+        -0.00021800000000027353,
+        0.00030399999999985994,
+        0.0013079999999998648
+      ]
+    },
+    "xsa_vs_baseline": {
+      "mean": -0.04986440000000005,
+      "low": -0.0685024604794074,
+      "high": -0.031226339520592696,
+      "wins": 5,
+      "deltas": [
+        -0.0762529999999999,
+        -0.043126,
+        -0.0478320000000001,
+        -0.040757000000000154,
+        -0.04135400000000011
+      ]
+    },
+    "xsa-mahalanobis_vs_baseline": {
+      "mean": -0.05332020000000011,
+      "low": -0.07135318850302463,
+      "high": -0.035287211496975585,
+      "wins": 5,
+      "deltas": [
+        -0.07793099999999997,
+        -0.04550499999999991,
+        -0.05362200000000028,
+        -0.040855000000000086,
+        -0.04868800000000029
+      ]
+    },
+    "mahalanobis-xsa_vs_baseline": {
+      "mean": -0.05274740000000007,
+      "low": -0.07277779378343527,
+      "high": -0.03271700621656487,
+      "wins": 5,
+      "deltas": [
+        -0.08126999999999995,
+        -0.04297100000000009,
+        -0.04960699999999996,
+        -0.045263000000000275,
+        -0.044626000000000055
+      ]
+    },
+    "xsa-mahalanobis_vs_xsa": {
+      "mean": -0.003455800000000053,
+      "low": -0.007185125819485666,
+      "high": 0.000273525819485559,
+      "wins": 5,
+      "deltas": [
+        -0.0016780000000000683,
+        -0.002378999999999909,
+        -0.005790000000000184,
+        -9.799999999993148e-05,
+        -0.007334000000000174
+      ]
+    },
+    "mahalanobis-xsa_vs_xsa": {
+      "mean": -0.002883000000000013,
+      "low": -0.0055020365763944305,
+      "high": -0.00026396342360559535,
+      "wins": 4,
+      "deltas": [
+        -0.005017000000000049,
+        0.00015499999999990521,
+        -0.00177499999999986,
+        -0.004506000000000121,
+        -0.0032719999999999416
+      ]
+    },
+    "current_vs_prior_baseline": {
+      "mean": 2.259999999996154e-05,
+      "low": -7.73321869361573e-06,
+      "high": 5.2933218693538806e-05,
+      "wins": 1,
+      "deltas": [
+        5.8999999999809205e-05,
+        -4.000000000115023e-06,
+        3.400000000031156e-05,
+        1.1999999999900979e-05,
+        1.1999999999900979e-05
+      ]
+    },
+    "order_difference": {
+      "mean": -0.0005728000000000399,
+      "low": -0.0056915630628783746,
+      "high": 0.004545963062878295,
+      "wins": 3,
+      "deltas": [
+        0.003338999999999981,
+        -0.002533999999999814,
+        -0.004015000000000324,
+        0.0044080000000001895,
+        -0.004062000000000232
+      ]
+    }
+  },
+  "reference_commit": "01dbfc82194560487cfbcbdc636b280905a62294",
+  "input_sha256": {
+    "results/baseline/seed_5/metrics.json": "03b50f57d7c5cf740d5219b4f57f4d4306db7c97b8d7fcd850df8a40061363a8",
+    "results/baseline/seed_12/metrics.json": "1b03c78ac204122e5ab96cfeab2d4945224c327808a12d462fea1f338b05153f",
+    "results/baseline/seed_23/metrics.json": "fac55640f980988c0e5c9950df692ae82b1220a3194caa1f6f22a79cd7287a0f",
+    "results/baseline/seed_42/metrics.json": "7dd6b4337e35cab2685eac6c08c7a5b46a1a392c3a4ede41c30d6a0edae69326",
+    "results/baseline/seed_71/metrics.json": "e0550072760541076fb6f3735ae1456a51cc051072b799ae73812645ae65e3d2",
+    "results/mahalanobis/seed_5/metrics.json": "13d165e4846a7f7ad8aa9d8d3461daac184533c7079171e1e0ea9de5f74408f3",
+    "results/mahalanobis/seed_12/metrics.json": "431f5e1dae5a76e64dbbb7a43a0eb4440cd3105bd04e53c1dacc72e3d73a297b",
+    "results/mahalanobis/seed_23/metrics.json": "c4045692733138826bd9296dbfdb2369f08082b30bbd6eb2496c62aea75682ec",
+    "results/mahalanobis/seed_42/metrics.json": "6911b7f39777468d8592b2b4e3dc322c1cf5edd3ef4f9724a5d9d4de1f2949a3",
+    "results/mahalanobis/seed_71/metrics.json": "b7192b7c3ab8f23a2353824a7076db11db34f08e94de2ba35c7661571487fab7",
+    "results/pre-softmax-mahalanobis/seed_5/metrics.json": "edc45056d122ed8a2df38039958a85ce4998337368e00559e0e7a598e3d9ee86",
+    "results/pre-softmax-mahalanobis/seed_12/metrics.json": "1436885ceb712c36776335ccf34672bdfc0f6f517892c27d6f92fbc0b2256646",
+    "results/pre-softmax-mahalanobis/seed_23/metrics.json": "8df7b719ea5adce529f1863767570fc6fcefc40857a5d6a2c401bcf9a936b336",
+    "results/pre-softmax-mahalanobis/seed_42/metrics.json": "96aae66bdbcf71a0874731814648a1fe10b8b0fe68b9684d440872ad5c455f78",
+    "results/pre-softmax-mahalanobis/seed_71/metrics.json": "e65a0c3a21a957eabec9f4d0ff849f5798579ce22da8825a7e434a28c88600b8",
+    "results/xsa-mahalanobis/seed_5/metrics.json": "286523cedd0747cf8ac01b076b5418b7ab5342b27041fe325cb6c81cacdd8283",
+    "results/xsa-mahalanobis/seed_12/metrics.json": "c81165779b395702097baf616213c7c2e50067bfa06c63cf606368a8cbd07b93",
+    "results/xsa-mahalanobis/seed_23/metrics.json": "d932fd00e276453ed86ceefae3cde90e441482e7b572555f2290146df182c44c",
+    "results/xsa-mahalanobis/seed_42/metrics.json": "9936b1ef650de7b913d621ad858c8bf2c0d5212e06c74135c5dda0a4269379e2",
+    "results/xsa-mahalanobis/seed_71/metrics.json": "5de48d71ef9ba5cd98291cc56e70fc6d0345e9fa08a13d5f3d28a2da10da8ceb",
+    "results/mahalanobis-xsa/seed_5/metrics.json": "4a6b228bfbfc3bad8257dd21fb4afcbe94e600b93012529bcfae6ef1e6dbdebf",
+    "results/mahalanobis-xsa/seed_12/metrics.json": "aa635e998126c9cea9b640ec7a66637a07279550f1b80d9b4f4dc413c5aee3ab",
+    "results/mahalanobis-xsa/seed_23/metrics.json": "10f398d372e4ea1a462ec878f59275cf0dc59777e98455f4a58533845a7e0967",
+    "results/mahalanobis-xsa/seed_42/metrics.json": "a8c86e3adaf7a7afb717cd947a6d5203e2b8371f93cefdf29bb9ab0a276055f9",
+    "results/mahalanobis-xsa/seed_71/metrics.json": "000ff32ec9e10aa828bd33eff1025df2b240dd701f68886104b0b9e8965f395d",
+    "results/report_reference/xsa-lam=1/seed_5/metrics.json": "66db8ba79203ca406d527e5b95b73e2cd0bddb0d406c0627f1917495fa651768",
+    "results/report_reference/xsa-lam=1/seed_12/metrics.json": "52340bbd5deb25d2a1417b5c31cf5461463588ee1465d3e2a4bf52a258ce8e73",
+    "results/report_reference/xsa-lam=1/seed_23/metrics.json": "b9472b480f827a3c2c80868e9bc37f91862b09f389cec6160dc62fe104ba2108",
+    "results/report_reference/xsa-lam=1/seed_42/metrics.json": "d3e771d9140e44d045234295d6ffd8a749a91229b5970c2d8eafed54b996a3d7",
+    "results/report_reference/xsa-lam=1/seed_71/metrics.json": "9904f4f40dc2a9598b17a064f7171974f4e91ca71c013783f6fb75d03b6beca2",
+    "results/report_reference/xsa-lam=0/seed_5/metrics.json": "bbc0f92434d0aca5db85e096d388bd2a2ba7f4c2282d06fe8859b4e6ee63ae6b",
+    "results/report_reference/xsa-lam=0/seed_12/metrics.json": "8b94c3b42e5d6371dbf050711adf26e61dd0e175224d7d6ce04429c5769f30ba",
+    "results/report_reference/xsa-lam=0/seed_23/metrics.json": "ee04e6e0fa03764f813f42d4abcafc8cbcca4600e8ccc3cbee9bc752bc0e2c8d",
+    "results/report_reference/xsa-lam=0/seed_42/metrics.json": "2602f94873a91eac222dfc883ef8c678415ebfc7fd610c12da8dfe405f682b12",
+    "results/report_reference/xsa-lam=0/seed_71/metrics.json": "6ba1ca9118c304e9a6a8c6f4915bb3f998b90e58b275c5c69805c6bef0e1e534"
+  }
+}
