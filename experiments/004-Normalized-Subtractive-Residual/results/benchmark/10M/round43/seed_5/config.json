@@ -1,0 +1,57 @@
+{
+  "scale": "10M",
+  "variant": "round43",
+  "seed": 5,
+  "dimensions": {
+    "width": 320,
+    "layers": 6,
+    "heads": 5,
+    "microbatch": 16,
+    "steps": 2048,
+    "eval_every": 64
+  },
+  "steps": 8,
+  "interval": 4,
+  "context": 256,
+  "batch": 32,
+  "lr": 0.0003,
+  "mode": "benchmark",
+  "parameters": 10015680,
+  "initial_weights": "a44c7dd1152d7f10037e5a0242dd79b6d9103e2c9dd1975b4fcd1c15cb6248df",
+  "original_layout_initial_hash": "83d3cb9ae588b9be4069b7103d08ef18277d119113075e79493e3438a9ef7e3e",
+  "initialization": "matched",
+  "data": {
+    "stories": {
+      "train": 98984,
+      "validation": 2048,
+      "test": 2048
+    },
+    "tokenizer": "2035b3c3fc7a08f0f46be3428d7f35278f83403fde82d5aa1beb40d854a049c1",
+    "source": {
+      "train": "ba1851e141a8bee5",
+      "validation": "38a52353293be0d3"
+    },
+    "hashes": {
+      "train": "711c8a615f76b31708d4f9dd78b731a721c20e52afb30877279f21fa3cd91df4",
+      "validation": "7e6a59e27aafade53db34c5a16a4ab5e5cba5bcf93003d18eb5de81898753496",
+      "test": "8c344ba90ad7be72b51bc67bac2f282776c0b4cc5b4f48c4a72e0d495d9fa744"
+    }
+  },
+  "code": [
+    "8745b4bc3dea962ab923e43649f4138118718e9b3c2353d66364cb7c92815126",
+    "6e937f9adc177c5d77e0532cc01d57b78120023ac655301ecd50003fd261dfa0"
+  ],
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "precision": "bf16",
+  "norm": "rmsnorm_fp32_eps",
+  "architecture": "round43",
+  "gain_schedule": "0.5 through 20%, linear to 1.0",
+  "backend_requested": "auto",
+  "evaluation_backend": "eager_sdpa_fp32_mask",
+  "backend_actual": "eager",
+  "backend_preflight_failures": [
+    "flex: InductorError: LoweringException: ModuleNotFoundError: No module named 'triton'\n  target: flex_attention\n  args[0]: TensorBox(\n    ReinterpretView(\n      StorageBox(\n        ComputedBuffer(name='buf7', layout=FixedLayout('cuda:0', torch.bfloat16, size=[16, 5, 256, 32, 2], stride=[81920, 16384, 64, 2, 1]), data=Pointwise(\n          'cuda',\n          torch.bfloat16,\n          def inner_fn(index):\n              i0, i1, i2, i3, i4 = index\n              tmp0 = ops.index_expr(i4, torch.int64)\n              tmp1 = ops.constant(0, torch.int64)\n              tmp2 = ops.index_expr(1, torch.int64)\n              tmp3 = tmp0 >= tmp1\n              tmp4 = tmp0 < tmp2\n              tmp5 = ops.load(buf6, 2 * i3 + 64 * i1 + 960 * i2 + 245760 * i0)\n              tmp6 = ops.load(primals_2, i3 + 32 * i2)\n              tmp7 = ops.to_dtype(tmp6, torch.bfloat16, src_dtype=torch.float32)\n              tmp8 = tmp5 * tmp7\n              tmp9 = ops.load(buf6, 1 + 2 * i3 + 64 * i1 + 960 * i2 + 245760 * i0)\n              tmp10 = ops.load(primals_3, i3 + 32 * i2)\n              tmp11 = ops.to_dtype(tmp10, torch.bfloat16, src_dtype=torch.float32)\n              tmp12 = tmp9 * tmp11\n              tmp13 = tmp8 - tmp12\n              tmp14 = ops.masked(tmp4, tmp13, 0.0)\n              tmp15 = ops.index_expr(1, torch.int64)\n              tmp16 = ops.index_expr(2, torch.int64)\n              tmp17 = tmp0 >= tmp15\n              tmp18 = tmp0 < tmp16\n              tmp19 = ops.load(buf6, 2 * i3 + 64 * i1 + 960 * i2 + 245760 * i0)\n              tmp20 = ops.load(primals_3, i3 + 32 * i2)\n              tmp21 = ops.to_dtype(tmp20, torch.bfloat16, src_dtype=torch.float32)\n              tmp22 = tmp19 * tmp21\n              tmp23 = ops.load(buf6, 1 + 2 * i3 + 64 * i1 + 960 * i2 + 245760 * i0)\n              tmp24 = ops.load(primals_2, i3 + 32 * i2)\n              tmp25 = ops.to_dtype(tmp24, torch.bfloat16, src_dtype=torch.float32)\n              tmp26 = tmp23 * tmp25\n              tmp27 = tmp22 + tmp26\n              tmp28 = ops.masked(tmp17, tmp27, 0.0)\n              tmp29 = ops.where(tmp4, tmp14, tmp28)\n              return tmp29\n          ,\n          ranges=[16, 5, 256, 32, 2],\n          origin_node=cat,\n          origins=OrderedSet([cat, unsqueeze, sub, mul_2, slice_3, unbi...,\n          stack_traces = {,\n            File \"C:\\Users\\Harvin Chhabra\\Documents\\PracticeProjects\\Nov2026\\004-Normalized-Subtractive-Residual\\src\\ModelOptimized.py\", line 179, in forward,\n              x = block(x, cos, sin, self.gain),\n            File \"C:\\Users\\Harvin Chhabra\\Documents\\PracticeProjects\\Nov2026\\004-Normalized-Subtractive-Residual\\src\\ModelOptimized.py\", line 119, in forward,\n              x = x + self.attn(self.norm1(x), cos, sin),\n            File \"C:\\Users\\Harvin Chhabra\\Documents\\PracticeProjects\\Nov2026\\004-Normalized-Subtractive-Residual\\src\\ModelOptimized.py\", line 95, in forward,\n              q, k = apply_rope(q, cos, sin), apply_rope(k, cos, sin),\n            File \"C:\\Users\\Harvin Chhabra\\Documents\\PracticeProjects\\Nov2026\\004-Normalized-Subtractive-Residual\\src\\ModelOptimized.py\", line 39, in apply_rope,\n              return torch.stack((u * cos - v * sin, u * sin + v * cos), -1).flatten(-2),\n          ,\n          },\n          stack_traces = {,\n            File \"C:\\Users\\Harvin Chhabra\\Documents\\PracticeProjects\\Nov2026\\004-Normalized-Subtractive-Residual\\src\\ModelOptimized.py\", line 179, in forward,\n              x = block(x, cos, sin, self.gain),\n            File \"C:\\Users\\Harvin Chhabra\\Documents\\PracticeProjects\\Nov2026\\004-Normalized-Subtractive-Residual\\src\\ModelOptimized.py\", line 119, in forward,\n              x = x + self.attn(self.norm1(x), cos, sin),\n            File \"C:\\Users\\Harvin Chhabra\\Documents\\PracticeProjects\\Nov2026\\004-Normalized-Subtractive-Residual\\src\\ModelOptimized.py\", line 95, in forward,\n              q, k = apply_rope(q, cos, sin), apply_rope(k, cos, sin),\n            File \"C:\\Users\\Harvin Chhabra\\Documents\\PracticeProjects\\Nov2026\\004-Normalized",
+    "compile: TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n"
+  ]
+}

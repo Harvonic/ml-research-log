@@ -1,0 +1,6 @@
+__pycache__/
+data/
+.data.lock
+*.pt
+*.tmp
+.run.lock

@@ -1,0 +1,4 @@
+,,test_loss,test_loss,test_loss,test_ppl,test_ppl,test_ppl,test_acc,test_acc,test_acc,val_loss,val_loss,val_loss,tokens_s,tokens_s,tokens_s,mean_step_s,mean_step_s,mean_step_s,peak_mib,peak_mib,peak_mib,wall_s,wall_s,wall_s,estimated_flops,estimated_flops,estimated_flops
+,,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std
+scale,variant,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10M,nsr,1,7.346212387084961,,1,1550.313406296818,,1,0.0635986328125,,1,7.28367805480957,,1,85794.58348561314,,1,0.1236481749983795,,1,669.93603515625,,1,1.6032706999976654,,1,3608590417920.0,

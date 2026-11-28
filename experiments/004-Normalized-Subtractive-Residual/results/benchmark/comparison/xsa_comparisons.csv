@@ -1,0 +1,2 @@
+scale,seed,nsr_gain_with_xsa_nats,nsr_gain_with_xsa_pct,nsr_gain_without_xsa_nats,interaction_gain_nats,common_wall_s,equal_wall_val_gain_pct
+200M,5,-0.04996776580810547,-0.8688241734593907,-0.058798789978027344,0.008831024169921875,9.8266588000115,-1.1027847926011574

@@ -1,0 +1,168 @@
+% Compile from the project root with: tectonic -o . src/report.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.88in,top=.72in,bottom=.72in]{geometry}
+\usepackage{newtxtext,newtxmath,amsmath,booktabs,xcolor,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Subtracting a Little Residual Is All You Need?},pdfauthor={Harvin Chhabra}}
+\definecolor{accent}{HTML}{285C75}
+\definecolor{panel}{HTML}{EFF4F6}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\bfseries #1}\par}
+\newcommand{\where}[1]{{\small\color{accent}\bfseries #1}\par}
+\newcommand{\pair}[2]{\par\noindent\colorbox{panel}{\begin{minipage}{.962\linewidth}\small
+\strut\textbf{Before}\quad\texttt{#1}\par
+\textbf{After}\hspace{1.85em}\texttt{#2}\strut\end{minipage}}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Subtracting a Little Residual Is All You Need?}\par
+{\large One line in the first Transformer block}\par
+{\small Harvin Chhabra \quad $\cdot$ \quad ML Research Log 004 \quad $\cdot$ \quad November 2026}
+\end{center}
+
+A Transformer block carries its input forward and adds an update from a feed-forward network (FFN). We changed one line in the first block: after adding the update, subtract a quarter of the normalized input. On TinyStories, this lowered next-token test loss in \textbf{all 11 matched pairs}, with the smallest gain at 200M parameters.
+
+\heading{1. Normalized Subtractive Residual (NSR)}
+\where{First FFN only}
+Let \texttt{x} be the token representation after attention. Both versions already compute \texttt{z = LayerNorm(x)} before calling the FFN.
+\pair{x = x + ffn(z)}{x = x + ffn(z) - 0.25 * z}
+The original input still passes through the block. LayerNorm gives the subtracted vector a standardized scale. Its strength relative to the residual therefore depends on the magnitude of the residual itself. It adds no trainable parameters and reuses the normalization already computed by the model.
+
+\heading{Where did the quarter come from?}
+We inspected the weights of two small Transformers trained on the Lee journalism corpus. GELU gives us a way to read one part of the FFN directly from those weights. For a hidden activation $u$,
+\[
+\operatorname{GELU}(u)=\underbrace{\tfrac12 u}_{\text{linear part}}+
+\tfrac12 u\,\operatorname{erf}(u/\sqrt{2}).
+\]
+The first term sends the normalized input $z$ through the up- and down-projections along a linear path $Mz$, where $M=\tfrac12 W_{\rm down}W_{\rm up}$. To measure how much of that path copies or subtracts its own input, we took the average diagonal entry, $\beta=\operatorname{tr}(M)/d$, where $d$ is the model width. In the decomposition $M=\beta I+R$, the remainder $R$ has zero trace.
+
+The original pilot notes record first-FFN values of \textbf{$-0.2547$ and $-0.2185$}. A quarter was a simple fixed coefficient close to both. The trace describes just the linear path. The nonlinear activations and biases also shape the update a token receives.
+
+\newpage
+{\LARGE\bfseries Testing the one-line change}\par
+\heading{Why only the first FFN?}
+The eight-layer Lee corpus pilot compared the same subtraction at two placements. The pilot summary reports mean test losses of \textbf{3.94276} for baseline, \textbf{3.74401} for first-block NSR and \textbf{4.18561} for NSR in every block. Applying subtraction throughout the network made prediction worse in that test. This motivated the first-block choice for TinyStories. The Lee results and original coefficients come from the historical experiment notes. The archived per-run logs cover the TinyStories experiments below.
+
+\heading{How much did one line help?}
+Each pair began with identical weights and saw the same examples in the same order. We tested on held-out stories after the same number of training tokens. Lower loss means the model assigned more probability to the correct next token.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Model size & Seed pairs & Tokens per run & Baseline loss & NSR loss & Reduction\\\midrule
+1M & 5 & 4.19M & 4.76835 & 4.70833 & \textbf{1.26\%}\\
+10M & 5 & 16.78M & 2.61503 & 2.57489 & \textbf{1.53\%}\\
+200M & 1 & 41.94M & 1.77680 & 1.77159 & \textbf{0.29\%}\\\bottomrule
+\end{tabular}
+\end{center}
+At 10M, next-token accuracy rose from 44.69\% to 45.32\%. Every seed improved, with test-loss reductions between 1.33\% and 1.68\%. The table reports mean paired reductions. The 200M figure comes from one seed.
+
+\textbf{What if both models get the same time?} At the last validation time shared by each pair, NSR's loss was lower by an average of 1.27\% at 1M, 1.30\% at 10M and 0.26\% at 200M. We estimated these values between recorded checkpoints. One of the five 10M seeds favored baseline at equal time. At 200M, baseline finished in 55:53 and NSR in 57:02, both using 4.58 GiB of peak GPU memory.
+
+\heading{What happened across the five 10M pairs?}
+\includegraphics[width=\linewidth]{report_assets/nsr_evidence.pdf}
+{\small Left and middle show means across five TinyStories seeds. The coefficient tracks the learned weights only. At right, each line connects two models with the same seed. The NSR endpoint is on the left in all five pairs.}
+
+\newpage
+{\LARGE\bfseries NSR with modifications}\par
+This version keeps first-block NSR and adds four changes. All four reuse existing trainable parameters or apply fixed operations. A \emph{repeater layer} is a block chosen to use both previous-token attention changes.
+
+\heading{2. Give the previous token a head start}
+\where{Attention in repeater layers}
+Attention assigns scores to the tokens it can see. Before softmax, we add a fixed bias to each score. For current position $i$ and source position $j$, the bias is $-0.4|i-j-1|-0.35\,\mathbf{1}_{i=j}$. The causal mask still hides future tokens.
+\pair{weights = softmax(scores)}{weights = softmax(scores + position\_bias)}
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+While processing \textit{happy} & Ella & was & very & happy\\\midrule
+Distance back & 3 & 2 & 1 & 0\\
+Added to the learned score & $-0.80$ & $-0.40$ & \textbf{0.00} & $-0.75$\\\bottomrule
+\end{tabular}
+\end{center}
+\textit{Very} gets the most favorable adjustment. The learned scores can still give \textit{Ella} the most attention. There is no hard distance cutoff.
+
+\heading{3. Add the previous token's value directly}
+\where{Attention in the same repeater layers}
+\pair{y[t] = weights[t] @ values}{y[t] = weights[t] @ values + previous\_value[t]}
+The bias changes \emph{how much attention} \textit{very} receives. This second change also gives \textit{happy} a direct copy of the value vector from \textit{very}, before the head outputs are projected back into the block. The first token gets a zero vector because it has no predecessor.
+
+\heading{4. Remove the linear part of GELU}
+\where{Every FFN}
+\pair{h = gelu(u)}{h = gelu(u) - 0.5 * u}
+Here \texttt{u} is the output of the FFN's up-projection. Removing half the input leaves the curved, symmetric part of GELU: $+1$ and $-1$ both give about $0.341$ under this activation. Because the residual already carries the input forward, we wanted to test the nonlinear part alone. We arrived at this change independently and later found the related \href{https://arxiv.org/abs/1911.03925}{symmetrical GELU (SGELU) of Yu and Su}.
+
+\heading{5. Normalize the hidden FFN activations}
+\where{Every FFN, immediately after SGELU}
+\pair{update = down(h)}{update = down(layer\_norm(h))}
+For each token, this centers and rescales the expanded hidden features before the down-projection. It gives that projection a more consistent input scale. This extra LayerNorm has no learned weights or biases.
+
+\newpage
+{\LARGE\bfseries How the changes fit together}\par
+\heading{The first block in NSR with modifications}
+\begin{verbatim}
+weights = softmax(causal_scores + position_bias)
+y = weights @ values + shift_right(values, fill=0)
+x = x + attention_output_projection(y)
+
+z = layer_norm(x)
+u = up(z)
+h = gelu(u) - 0.5 * u
+x = x + down(affine_free_layer_norm(h)) - 0.25 * z
+\end{verbatim}
+\texttt{causal\_scores} are the usual query--key attention scores with future positions masked. A later repeater uses the same attention code. Only the first block uses the final subtraction.
+
+\heading{Where does each change go?}
+\begin{center}\small
+\begin{tabular}{lccc}\toprule
+& First block & Later repeater & Other blocks\\\midrule
+NSR & Yes & --- & ---\\
+Previous-token score bias & Yes & Yes & ---\\
+Previous-token value addition & Yes & Yes & ---\\
+SGELU & Yes & Yes & Yes\\
+Hidden FFN normalization & Yes & Yes & Yes\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Repeater placement.} Roughly one in eight blocks gets the two attention changes, starting with block 1. In the actual runs, the six-block 10M model used block 1, and the fifteen-block 200M model used blocks 1 and 8.
+\begin{center}\small
+\begin{tabular}{ll|ll}
+Depth & Repeater blocks & Depth & Repeater blocks\\\midrule
+8 & 1 & 32 & 1, 9, 17, 25\\
+16 & 1, 9 & 48 & 1, 9, 17, 25, 33, 41
+\end{tabular}
+\end{center}
+
+\heading{What did each addition contribute in the pilot?}
+An exploratory CPU experiment on Wikipedia used an eight-layer model with about 1M parameters. Each row adds one change to the row above. The historical pilot summary records the following test losses.
+\begin{center}\small
+\begin{tabular}{lr@{\qquad}lr}\toprule
+Architecture & Loss & Next addition (continued) & Loss\\\midrule
+Baseline & 3.19659 & + Previous-token value & 3.11361\\
++ First-block NSR & 3.20359 & + SGELU & 3.04244\\
++ Positional bias & 3.16803 & + Hidden normalization & 3.00164\\\bottomrule
+\end{tabular}
+\end{center}
+NSR alone slightly worsened loss here. Each subsequent addition improved that particular combination. Changing the order could change the gain attributed to each step.
+
+\newpage
+{\LARGE\bfseries The combined model on TinyStories}\par
+At the same training budget, NSR with modifications had lower test loss than both baseline and standalone NSR in all five 10M pairs and the single 200M pair. All three architectures have exactly the same trainable parameter count at each size.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+& & & & \multicolumn{2}{c}{Modified model's loss reduction}\\
+Size (pairs) & Baseline & NSR & Modified & vs.\ baseline & vs.\ NSR\\\midrule
+10M (5) & 2.61503 & 2.57489 & \textbf{2.43954} & 6.71\% & 5.26\%\\
+200M (1) & 1.77680 & 1.77159 & \textbf{1.75140} & 1.43\% & 1.14\%\\\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{How many tokens did it take at 200M?}
+\includegraphics[width=\linewidth]{report_assets/scaling_curves.pdf}
+{\small Validation loss for seed 5. Both panels show the same checkpoints on different horizontal axes. The vertical range focuses on training after the initial evaluation.}
+
+NSR with modifications first passed standalone NSR's final validation score at the 4,096-update checkpoint. NSR took 5,120 updates to reach its final score. That is \textbf{20\% fewer training tokens} to reach this particular target. The separation narrowed later in training.
+
+Each modified update took longer. Training for the full budget took 64 minutes 28 seconds, compared with 57 minutes 2 seconds for NSR. At the last elapsed time covered by both runs, the modified model's interpolated validation loss was still 0.76\% lower.
+
+\heading{What these runs establish}
+The one-line NSR change lowered final test loss in all 11 matched TinyStories pairs. The smaller gain at 200M comes from a single seed. The four modifications together improved on NSR at both sizes where we tested them.
+
+The GPU runs used short training budgets, 256-token contexts and one dataset, \href{https://arxiv.org/abs/2305.07759}{TinyStories}. Longer-context tasks, stronger baselines and additional 200M seeds would test how far the result generalizes. Timings come from separate runs on one laptop and can vary with the implementation and hardware conditions.
+\end{document}

@@ -1,0 +1,45 @@
+{
+  "scale": "30M",
+  "variant": "baseline",
+  "seed": 5,
+  "dimensions": {
+    "width": 512,
+    "layers": 8,
+    "heads": 8,
+    "microbatch": 8,
+    "steps": 4096,
+    "eval_every": 128
+  },
+  "steps": 8,
+  "interval": 4,
+  "context": 256,
+  "batch": 32,
+  "lr": 0.0003,
+  "mode": "benchmark",
+  "parameters": 29414400,
+  "initial_weights": "a38f7032541ae6017bc45bf9cf172e88d27ea5cd2115639cf455272c22b3feb3",
+  "data": {
+    "stories": {
+      "train": 98984,
+      "validation": 2048,
+      "test": 2048
+    },
+    "tokenizer": "2035b3c3fc7a08f0f46be3428d7f35278f83403fde82d5aa1beb40d854a049c1",
+    "source": {
+      "train": "ba1851e141a8bee5",
+      "validation": "38a52353293be0d3"
+    },
+    "hashes": {
+      "train": "711c8a615f76b31708d4f9dd78b731a721c20e52afb30877279f21fa3cd91df4",
+      "validation": "7e6a59e27aafade53db34c5a16a4ab5e5cba5bcf93003d18eb5de81898753496",
+      "test": "8c344ba90ad7be72b51bc67bac2f282776c0b4cc5b4f48c4a72e0d495d9fa744"
+    }
+  },
+  "code": [
+    "158da544e80e8ed2664096ce01305124333d00b8e2409f98e79a261cc6460446",
+    "ba92a89feea222f71dee878e38a6a161ba5a5e32b3f2d228d9ca82a43c1ec5a1"
+  ],
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "precision": "bf16"
+}

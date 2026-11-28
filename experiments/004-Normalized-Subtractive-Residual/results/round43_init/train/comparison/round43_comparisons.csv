@@ -1,0 +1,2 @@
+scale,seed,variant,reference,backend,parameters,test_loss_gain_pct,test_accuracy_gain_pp,common_wall_s,equal_wall_val_gain_pct
+10M,5,round43,nsr,eager,10015680,1.6035961611531424,0.6795987215909127,241.202569299996,-0.4749669297500425

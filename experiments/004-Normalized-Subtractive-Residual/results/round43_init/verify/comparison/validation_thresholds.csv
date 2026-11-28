@@ -1,0 +1,7 @@
+scale,variant,seed,threshold,reached,tokens,wall_s,train_s
+10M,nsr,5,6.0,False,,,
+10M,nsr,5,5.0,False,,,
+10M,nsr,5,4.0,False,,,
+10M,nsr,5,3.5,False,,,
+10M,nsr,5,3.0,False,,,
+10M,nsr,5,2.5,False,,,

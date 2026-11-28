@@ -1,0 +1,58 @@
+{
+  "scale": "10M",
+  "variant": "round60",
+  "seed": 71,
+  "dimensions": {
+    "width": 320,
+    "layers": 6,
+    "heads": 5,
+    "microbatch": 16,
+    "steps": 2048,
+    "eval_every": 64
+  },
+  "steps": 2048,
+  "interval": 64,
+  "context": 256,
+  "batch": 32,
+  "lr": 0.0003,
+  "mode": "train",
+  "parameters": 10019840,
+  "initial_weights": "6e3462d3b6e0525baf917831b62733fbacd98b3673ffc61ceee4f73956aed7b1",
+  "packed_initial_weights": "e3f23dccd21cacb034dd5f9158df715a0425a106c96953a1575a8ed9df0eaa2c",
+  "original_layout_initial_hash": "6e3462d3b6e0525baf917831b62733fbacd98b3673ffc61ceee4f73956aed7b1",
+  "initialization": "matched",
+  "data": {
+    "stories": {
+      "train": 98984,
+      "validation": 2048,
+      "test": 2048
+    },
+    "tokenizer": "2035b3c3fc7a08f0f46be3428d7f35278f83403fde82d5aa1beb40d854a049c1",
+    "source": {
+      "train": "ba1851e141a8bee5",
+      "validation": "38a52353293be0d3"
+    },
+    "hashes": {
+      "train": "711c8a615f76b31708d4f9dd78b731a721c20e52afb30877279f21fa3cd91df4",
+      "validation": "7e6a59e27aafade53db34c5a16a4ab5e5cba5bcf93003d18eb5de81898753496",
+      "test": "8c344ba90ad7be72b51bc67bac2f282776c0b4cc5b4f48c4a72e0d495d9fa744"
+    }
+  },
+  "code": [
+    "c1bafe37f50176778393dcbdacb960e84fb3e39c680807cb4ee46c3ece99446c",
+    "d4c2c6106ad83e3283c2222ace36bc97b3498a4fe9706e268e1f33e95050ce70"
+  ],
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "precision": "bf16",
+  "norm": "layernorm",
+  "architecture": "round60",
+  "repeater_coverage": 0.125,
+  "repeater_layers": [
+    1
+  ],
+  "backend_requested": "eager",
+  "evaluation_backend": "eager_sdpa",
+  "backend_actual": "eager",
+  "backend_preflight_failures": []
+}
